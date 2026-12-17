@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#111827">
+<title>LIFE ADMIN AI</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="#"><span class="brandmark">L</span><span>LIFE ADMIN <small>AI</small></span></a>
+  <div class="top-actions">
+    <button id="langBtn" class="ghost" aria-label="Change language">EN</button>
+    <button id="addTop" class="primary">＋ <span data-i18n="addDocument">Ajouter un document</span></button>
+  </div>
+</header>
+<main class="shell">
+  <section class="welcome">
+    <div><p class="eyebrow" data-i18n="workspace">ESPACE PERSONNEL</p><h1 data-i18n="title">Tout vos documents. Un seul endroit.</h1><p class="sub" data-i18n="subtitle">Gardez vos factures, garanties et documents importants organisés.</p></div>
+    <div class="date-chip" id="today"></div>
+  </section>
+  <section class="stats">
+    <article class="stat"><span data-i18n="totalDocs">Documents</span><strong id="totalCount">0</strong><small data-i18n="savedOnDevice">Enregistrés sur cet appareil</small></article>
+    <article class="stat"><span data-i18n="upcoming">Échéances à venir</span><strong id="dueCount">0</strong><small data-i18n="next30">Dans les 30 prochains jours</small></article>
+    <article class="stat"><span data-i18n="attachments">Pièces jointes</span><strong id="fileCount">0</strong><small data-i18n="storedLocally">Stockées localement</small></article>
+  </section>
+  <section class="toolbar">
+    <div class="search"><span>⌕</span><input id="search" data-i18n-placeholder="searchPlaceholder" placeholder="Rechercher un document..."></div>
+    <select id="filter"><option value="all" data-i18n="allCategories">Toutes les catégories</option><option value="bill" data-i18n="bill">Facture</option><option value="warranty" data-i18n="warranty">Garantie</option><option value="identity" data-i18n="identity">Identité</option><option value="home" data-i18n="home">Logement</option><option value="health" data-i18n="health">Santé</option><option value="other" data-i18n="other">Autre</option></select>
+    <button id="addMain" class="primary">＋ <span data-i18n="add">Ajouter</span></button>
+  </section>
+  <section class="content">
+    <div class="section-head"><div><h2 data-i18n="yourDocs">Vos documents</h2><p data-i18n="docsHint">Une vue claire de ce que vous souhaitez conserver.</p></div><span class="count-pill" id="resultCount">0</span></div>
+    <div id="documents" class="documents"></div>
+    <div id="empty" class="empty"><div class="empty-icon">▤</div><h3 data-i18n="emptyTitle">Votre espace est prêt</h3><p data-i18n="emptyText">Ajoutez votre premier document pour commencer à organiser votre vie administrative.</p><button id="emptyAdd" class="primary" data-i18n="firstDoc">Ajouter mon premier document</button></div>
+  </section>
+  <footer><span> L I F E&nbsp; A D M I N&nbsp; A I</span><span data-i18n="privacyNote">Vos fichiers restent sur cet appareil dans cette version.</span></footer>
+</main>
+
+<dialog id="docDialog">
+  <form id="docForm">
+    <div class="modal-head"><div><p class="eyebrow" data-i18n="newEntry">NOUVELLE ENTRÉE</p><h2 data-i18n="addDocument">Ajouter un document</h2></div><button type="button" class="close" id="closeDialog">×</button></div>
+    <label><span data-i18n="docName">Nom du document *</span><input id="docName" required maxlength="90" placeholder="Ex. Facture Internet"></label>
+    <div class="two-col">
+      <label><span data-i18n="category">Catégorie</span><select id="docCategory"><option value="bill">Facture</option><option value="warranty">Garantie</option><option value="identity">Identité</option><option value="home">Logement</option><option value="health">Santé</option><option value="other">Autre</option></select></label>
+      <label><span data-i18n="dateAdded">Date du document</span><input id="docDate" type="date"></label>
+    </div>
+    <label><span data-i18n="dueDate">Date d'échéance (facultatif)</span><input id="docDue" type="date"></label>
+    <label><span data-i18n="notes">Notes (facultatif)</span><textarea id="docNotes" rows="3" maxlength="500" placeholder="Informations utiles..."></textarea></label>
+    <label class="file-label"><span data-i18n="attachFile">Joindre un fichier (facultatif)</span><input id="docFile" type="file" accept=".pdf,.png,.jpg,.jpeg,.webp,.doc,.docx"><small data-i18n="fileLimit">PDF, image ou document. Stocké uniquement sur cet appareil.</small></label>
+    <div class="modal-actions"><button type="button" id="cancelDialog" class="secondary" data-i18n="cancel">Annuler</button><button type="submit" class="primary" data-i18n="saveDoc">Enregistrer le document</button></div>
+  </form>
+</dialog>
+<div id="toast" role="status" aria-live="polite"></div>
+<script src="app.js"></script>
+</body>
+</html>
